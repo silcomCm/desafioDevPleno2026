@@ -1,4 +1,4 @@
-# 🏭 Desafio Técnico: Sistema MRP Avançado
+# 🏭 Desafio Técnico: Sistema MRP
 **Planejamento de Necessidades de Materiais para Fábrica de Bicicletas e Computadores - Nível Pleno**
 
 ---
@@ -145,13 +145,12 @@ A empresa precisa de um sistema robusto que não apenas calcule o que comprar, m
 **Endpoints:** `/api/relatorios`
 
 **Funcionalidades:**
-- Exportar plano de compras em formato CSV
-- Exportar plano de compras em formato Excel (XLSX)
+- Exportar plano de compras em formato CSV OU Excel(XLSX)
 - Incluir resumo executivo com:
   - Custo total estimado
   - Quantidade de fornecedores envolvidos
   - Lead time crítico (maior prazo)
-  - Alertas de componentes com estoque crítico
+ 
 
 ---
 
@@ -267,7 +266,7 @@ Aro de alumínio:
 - **Frontend:** HTML, CSS, JavaScript (pode usar bibliotecas como Bootstrap/Tailwind para estilo)
 - **Banco de Dados:** MySQL, PostgreSQL ou SQLite com **SQL puro** (sem ORMs)
 
-### **Arquitetura Obrigatória**
+### **Arquitetura Sugerida**
 
 **Separação de Camadas:**
 ```
@@ -286,7 +285,6 @@ Aro de alumínio:
 │
 └── database/
     ├── schema.sql        # Estrutura do banco
-    └── seeds.sql         # Dados iniciais para teste
 ```
 
 ### **Funcionalidades Técnicas Obrigatórias**
@@ -299,11 +297,8 @@ Aro de alumínio:
 - ✅ Tratamento de erros com mensagens claras
 
 **Banco de Dados:**
-- ✅ Modelagem normalizada (mínimo 3FN)
 - ✅ Uso adequado de chaves primárias e estrangeiras
-- ✅ Índices em campos de busca frequente
 - ✅ Queries SQL otimizadas
-- ✅ Consultas recursivas ou estratégia adequada para BOM multinível
 
 **Cálculos MRP:**
 - ✅ Algoritmo de explosão de BOM recursivo ou iterativo
@@ -313,26 +308,22 @@ Aro de alumínio:
 - ✅ Cálculo de datas considerando lead time
 
 **Exportação:**
-- ✅ Geração de CSV com plano de compras completo
-- ✅ Geração de Excel (XLSX) com formatação básica
+- ✅ Geração de CSV ou Excel (XLSX) com formatação básica e plano de compras completo
 - ✅ Incluir todos os dados relevantes (componente, quantidade, fornecedor, valores, datas)
 
 **Frontend:**
 - ✅ Interface responsiva e intuitiva
 - ✅ Formulários com validação client-side
 - ✅ Feedback visual de operações (loading, sucesso, erro)
-- ✅ Comunicação assíncrona com a API (AJAX/Fetch)
-
 ---
 
-## 📁 **Estrutura de Entrega Obrigatória**
+## 📁 **Estrutura de Entrega Sugerida**
 ```
 desafio-dev-pleno-2025-[seu-nome]/
 ├── README.md                          # Documentação principal
 ├── ARCHITECTURE.md                    # Decisões arquiteturais
 ├── database/
 │   ├── schema.sql                     # Script de criação do banco
-│   └── seeds.sql                      # Dados de exemplo
 ├── api/                               # Backend
 │   ├── index.php                      # Entry point da API
 │   ├── config/
@@ -378,9 +369,6 @@ desafio-dev-pleno-2025-[seu-nome]/
    - Explicação da organização de pastas
    - Responsabilidade de cada camada
 
-7. **Testes Manuais**
-   - Cenários de teste sugeridos
-   - Dados de exemplo incluídos
 
 ### **Conteúdo Obrigatório do ARCHITECTURE.md**
 
@@ -389,18 +377,15 @@ Este documento é **crucial** para avaliar seu nível pleno. Deve conter:
 1. **Decisões Arquiteturais**
    - Por que escolheu essa estrutura de pastas?
    - Como organizou a separação de responsabilidades?
-   - Por que optou por determinado padrão de design?
 
 2. **Modelagem do Banco de Dados**
    - Diagrama ER ou descrição textual das tabelas
    - Justificativa das relações
    - Por que escolheu determinados tipos de dados?
-   - Estratégia de índices
 
 3. **Algoritmo de Explosão de BOM**
    - Como resolveu o problema de BOM multinível?
    - Recursivo ou iterativo? Por quê?
-   - Complexidade algorítmica (Big O)
    - Trade-offs da solução escolhida
 
 4. **Estratégia de Seleção de Fornecedores**
@@ -464,7 +449,6 @@ Documentar todos os endpoints:
 ### **2. Arquitetura e Código (30%)**
 - ✅ Separação clara de camadas (API/Frontend)
 - ✅ Código bem estruturado e organizado
-- ✅ Princípios SOLID aplicados adequadamente
 - ✅ Reutilização de código
 - ✅ Tratamento adequado de erros
 - ✅ Validações em múltiplas camadas
@@ -473,7 +457,6 @@ Documentar todos os endpoints:
 ### **3. Banco de Dados (15%)**
 - ✅ Modelagem normalizada e eficiente
 - ✅ Uso correto de relacionamentos
-- ✅ Índices adequados
 - ✅ Queries otimizadas
 - ✅ Estratégia eficiente para BOM multinível
 
@@ -515,7 +498,6 @@ Esteja preparado para responder:
 - Por que tomou determinadas decisões?
 - Como trataria cenário X ou Y?
 - O que mudaria se tivesse mais tempo?
-- Como escalaria o sistema para produção?
 
 **Dicas para a Apresentação:**
 - Seja objetivo e técnico
@@ -527,7 +509,7 @@ Esteja preparado para responder:
 
 ## ⏰ **Informações de Prazo**
 
-**Tempo:** 5 dias úteis
+**Tempo:** 10 dias úteis
 
 **Entrega:**
 1. **Código fonte:** Repositório Git com todo o código
@@ -634,12 +616,6 @@ Este desafio avalia não apenas sua capacidade de **implementar**, mas também d
 6. **Seja honesto sobre limitações**
    - É melhor reconhecer uma limitação e explicar como resolveria
    - Mostre que você pensou além do que implementou
-
-7. **Gerencie o tempo**
-   - Dia 1-2: Arquitetura, modelagem, BOM básico
-   - Dia 3: Fornecedores, lote mínimo, lead time
-   - Dia 4: Frontend, exportação, integração
-   - Dia 5: Testes, documentação, apresentação
 
 ---
 
